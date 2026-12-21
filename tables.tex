@@ -1,0 +1,50 @@
+% Requires \usepackage{booktabs}
+% All numbers are copied from the experiments_output.txt of the run on 2026-12-19.
+% Captions are placeholders: rewrite them in your own words.
+
+% ---------- Table 1: E1, CTR$, one block, n = 16 ----------
+\begin{table}[t]
+\centering
+\begin{tabular}{rcccc}
+\toprule
+$q$ & measured advantage $\pm$ s.e. & exact $C(2^{16},q)$ & $q(q-1)/2^{17}$ & $2(q-1)q/2^{16}$ \\
+\midrule
+32  & $0.0073 \pm 0.0016$ & 0.0075 & 0.0076 & 0.0303 \\
+64  & $0.0300 \pm 0.0031$ & 0.0303 & 0.0308 & 0.1230 \\
+128 & $0.1073 \pm 0.0057$ & 0.1167 & 0.1240 & 0.4961 \\
+192 & $0.2427 \pm 0.0078$ & 0.2443 & 0.2798 & 1.1191$^{*}$ \\
+256 & $0.3880 \pm 0.0089$ & 0.3927 & 0.4980 & 1.9922$^{*}$ \\
+384 & $0.6727 \pm 0.0086$ & 0.6751 & 1.1221$^{*}$ & 4.4883$^{*}$ \\
+512 & $0.8620 \pm 0.0063$ & 0.8648 & 1.9961$^{*}$ & 7.9844$^{*}$ \\
+\bottomrule
+\end{tabular}
+\caption{TODO: one-block CTR\$ with an ideal random function, $n=16$, 3000 trials per row.
+Measured advantage of the IV-collision attack, with one standard error,
+against the exact birthday probability and two upper bounds.
+$^{*}$ Bound exceeds 1 and is vacuous.}
+\label{tab:e1}
+\end{table}
+
+% ---------- Table 2: E4, multi-block CTR$, n = 16 ----------
+\begin{table}[t]
+\centering
+\begin{tabular}{rrcccccc}
+\toprule
+$m$ & $q$ & measured $\pm$ s.e. & exact (overlap) & union bound & lecture bound & lecture / exact \\
+\midrule
+1  & 128 & $0.1179 \pm 0.0032$ & 0.1167 & 0.1240 & 0.4961 & 4.25 \\
+1  & 256 & $0.3936 \pm 0.0049$ & 0.3927 & 0.4980 & 1.9922 & 5.07 \\
+4  & 64  & $0.1929 \pm 0.0039$ & 0.1940 & 0.2153 & 0.4922 & 2.54 \\
+4  & 128 & $0.5826 \pm 0.0049$ & 0.5815 & 0.8682 & 1.9844 & 3.41 \\
+16 & 32  & $0.2097 \pm 0.0041$ & 0.2098 & 0.2346 & 0.4844 & 2.31 \\
+16 & 48  & $0.4090 \pm 0.0049$ & 0.4153 & 0.5336 & 1.1016 & 2.65 \\
+64 & 16  & $0.2099 \pm 0.0041$ & 0.2089 & 0.2325 & 0.4688 & 2.24 \\
+64 & 24  & $0.4152 \pm 0.0049$ & 0.4179 & 0.5349 & 1.0781 & 2.58 \\
+\bottomrule
+\end{tabular}
+\caption{TODO: multi-block CTR\$ with an ideal random function, $n=16$, 10000 trials per row,
+$m$ blocks per message and $q$ messages (total length $\ell = qm$).
+The attack looks for overlapping counter intervals; ``exact'' is the exact
+probability of an overlap.}
+\label{tab:e4}
+\end{table}
